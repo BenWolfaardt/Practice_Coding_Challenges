@@ -2,7 +2,24 @@
 
 ## Hash Tables
 
+> [!IMPORTANT]
+> A data structure that maps keys to values for highly efficient lookup.
+
+Of the various implementations we'll discuss the simple example where we'll use an array of linked lists and a hash function.
+
 ### Notes
+
+The below high level steps outline what happens in a simple hash map when inserting a key and value:
+
+1. Compute the key's hash code.
+2. Map the hash code to an index in the array.
+3. Store the key and value in this index.
+
+Noting,
+
+1. A hash function applied to two different keys could result in the same hash code.
+2. We'll use the simple hash function of `hash(key) % array_length`.
+3. Due to some indexes having multiple key / value pairs (collisions) we use a linked list of keys and values.
 
 ### Key to Index
 
@@ -11,7 +28,25 @@ flowchart LR
     key["key<br/>'cat'"] -->|"hash()"| code["hash code<br/>312"] -->|"% 5 buckets"| idx["index<br/>2"] --> bucket["bucket 2<br/>scan its chain"]
 ```
 
-The example hash is the sum of the character codes: `99 + 97 + 116 = 312`. Deliberately weak, so anagrams collide. Python: `dict`.
+1. We add up the ASCII code of each character to get the hash code.
+
+   | char | code (`ord`) |
+   | --- | --- |
+   | `c` | 99 |
+   | `a` | 97 |
+   | `t` | 116 |
+   | sum | 312 |
+
+2. We map the hash code to an index with the remainder after dividing by the number of buckets.
+
+   ```text
+   hash code % buckets = index
+   312 % 5 = 2
+   ```
+
+3. We store `'cat' : 3` in bucket 2. Below, `'abc'` and `'cab'` both add up to 294 and land in bucket 4, so that bucket's linked list holds both, and a lookup walks it comparing full keys.
+
+> The example hash function is deliberately weak so that anagrams collide. Linked lists, called chaining, are one way to handle collisions; the CtCi book covers the others in Advanced Topics, Hash Table Collision Resolution.
 
 ### Collisions and Chaining
 
@@ -34,8 +69,6 @@ flowchart LR
     classDef hl fill:#0969da,stroke:#0969da,color:#fff
     classDef empty fill:none,stroke-dasharray:3 3
 ```
-
-`'abc'` and `'cab'` both hash to 294, so bucket 4 holds a chain and a lookup compares full keys along it. Bucket 3's chain is empty. Chaining is one way to handle collisions; the book covers the others in Advanced Topics, Hash Table Collision Resolution.
 
 ### Implementation
 
