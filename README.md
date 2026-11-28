@@ -20,7 +20,17 @@ The branches, i.e. Coding Challenge Sources, with their respective langauges are
 
 ## Books
 
-- [Cracking the Coding interview (CtCi)](https://www.crackingthecodinginterview.com/)
+- [ ] [Coding Interview Patterns: Nail Your Next Coding Interview](https://blog.bytebytego.com/p/7-years-8-books-1-launch-a-lot-more) by Alex Xu, Shaun Gunawardane
+- [x] [Cracking the Coding interview](https://www.crackingthecodinginterview.com/) by Gayle Laakmann McDowell
+- [ ] [Designing Data-intensive Applications: The Big Ideas Behind Reliable, Scalable and Maintainable Systems](https://www.oreilly.com/library/view/designing-data-intensive-applications/9781491903063/) by Martin Kleppmann & Chris Riccomini
+- [ ] [Fundamentals of Software Architecture](https://www.oreilly.com/library/view/fundamentals-of-software/9781492043447/) by Mark Richards, Neal Ford
+- [ ] [System Design Interview – An Insider's Guide](https://blog.bytebytego.com/p/7-years-8-books-1-launch-a-lot-more) by Alex Xu, Sahn Lam
+
+## ByteByteGo's Recommended Materials for Technical Interviews
+
+![alt text](./assets/bytebytego-recommended_resources_for_tech_interviews.png)
+
+Source: [ByteByteGo, "My Recommended Materials for Cracking Your Next Technical Interview"](https://bytebytego.com/guides/my-recommended-materials-for-cracking-your-next-technical-interview/)
 
 ## Other "Training" Website
 
