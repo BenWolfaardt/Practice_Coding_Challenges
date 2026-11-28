@@ -1,4 +1,6 @@
 BUCKETS_COUNT = 5
+
+
 class HashMap:
 
     def __init__(self, pairs: list[tuple[str, int]] | None = None) -> None:
