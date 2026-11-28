@@ -72,7 +72,7 @@ flowchart LR
 
 ### Implementation
 
-The buckets are Python lists standing in for the book's linked lists; the chaining logic is the same. The full version, with dict-style methods (`m[key]`, `del m[key]`, `key in m`, `len(m)`) and its tests, is in [hash_maps.py](hash_maps.py) and [test_hash_maps.py](test_hash_maps.py).
+The buckets are Python lists standing in for the book's linked lists; the chaining logic is the same. The full version, with dict-style methods (`m[key]`, `del m[key]`, `key in m`, `len(m)`) and its tests, is in [hash_maps.py](1_arrays_and_strings/hash_maps.py) and [test_hash_maps.py](1_arrays_and_strings/test_hash_maps.py).
 
 ```python
 BUCKETS_COUNT = 5
