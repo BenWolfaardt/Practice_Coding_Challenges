@@ -1,0 +1,6 @@
+{
+  // Prose is one paragraph per line, never hard-wrapped.
+  "MD013": false,
+  // Every section repeats "Notes" and "Implementation" under a different parent heading.
+  "MD024": { "siblings_only": true }
+}
