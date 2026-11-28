@@ -72,9 +72,71 @@ flowchart LR
 
 ### Implementation
 
-```python
+The buckets are Python lists standing in for the book's linked lists; the chaining logic is the same. The full version, with dict-style methods (`m[key]`, `del m[key]`, `key in m`, `len(m)`) and its tests, is in [hash_maps.py](hash_maps.py) and [test_hash_maps.py](test_hash_maps.py).
 
+```python
+BUCKETS_COUNT = 5
+
+
+class HashMap:
+    def __init__(self, pairs: list[tuple[str, int]] | None = None) -> None:
+        self.bucket_count: int = BUCKETS_COUNT
+        self._size: int = 0
+        self.buckets: list[list[tuple[str, int]]] = [[] for _ in range(BUCKETS_COUNT)]
+
+        if pairs is not None:
+            for key, value in pairs:
+                self.put(key, value)
+
+    def put(self, key: str, value: int) -> None:
+        index = self._hash_function(key, self.bucket_count)
+        bucket = self.buckets[index]
+
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket[i] = key, value
+                return
+
+        bucket.append((key, value))
+        self._size += 1
+
+    def get(self, key: str) -> int:
+        index = self._hash_function(key, self.bucket_count)
+        for k, v in self.buckets[index]:
+            if k == key:
+                return v
+
+        raise KeyError(key)
+
+    def delete(self, key: str) -> None:
+        index = self._hash_function(key, self.bucket_count)
+        bucket = self.buckets[index]
+
+        for i, (k, _) in enumerate(bucket):
+            if k == key:
+                bucket.pop(i)
+                self._size -= 1
+                return
+
+        raise KeyError(key)
+
+    @staticmethod
+    def _hash_function(key: str, bucket_count: int) -> int:
+        ascii_total: int = 0
+
+        for char in key:
+            ascii_total += ord(char)
+
+        return ascii_total % bucket_count
 ```
+
+| operation | average | worst |
+| --- | --- | --- |
+| `put` | O(1) | O(n) |
+| `get` | O(1) | O(n) |
+| `delete` | O(1) | O(n) |
+
+The worst case is every key landing in one bucket, so each operation walks a single list of all n pairs. The O(1) average assumes the number of buckets grows with the keys (see Resizing a Hash Table in the [roadmap](../../ROADMAP.md)); with a fixed 5 buckets, each holds about n / 5 keys.
 
 ## ArrayList & Resizable Arrays
 
