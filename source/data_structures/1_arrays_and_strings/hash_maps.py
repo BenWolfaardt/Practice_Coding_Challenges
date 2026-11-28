@@ -1,3 +1,10 @@
+# Hash table with chaining: 5 buckets, keys hashed by summing their character codes.
+#
+# From the repo root:
+#   REPL:  python3 -i source/data_structures/1_arrays_and_strings/hash_maps.py
+#          PYTHON_BASIC_REPL=1 python3 -i source/data_structures/1_arrays_and_strings/hash_maps.py
+#   Tests: uv run --with pytest pytest source/data_structures/1_arrays_and_strings/test_hash_maps.py
+
 BUCKETS_COUNT = 5
 
 
@@ -75,8 +82,3 @@ class HashMap:
             ascii_total += ord(char)
 
         return ascii_total % bucket_count
-
-
-# python3 -i source/data_structures/hash_maps.py
-# PYTHON_BASIC_REPL=1 python3 -i source/data_structures/hash_maps.py
-# uv run --with pytest pytest source/data_structures/test_hash_maps.py
